@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bfvtnrc3wsfkd"]
+
+[ext_resource type="Texture2D" uid="uid://cbi2olrm0xtm6" path="res://sprites/Coin.png" id="1_7solh"]
+
+[resource]
+albedo_color = Color(0.683681, 0.963364, 0.78409, 1)
+albedo_texture = ExtResource("1_7solh")
+metallic = 0.6
+metallic_specular = 0.47
+roughness = 0.55

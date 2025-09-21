@@ -1,0 +1,72 @@
+[gd_scene load_steps=11 format=3 uid="uid://nflb7xb2qy1u"]
+
+[ext_resource type="Script" uid="uid://bxkp3c5p4v2hm" path="res://scripts/snowman.gd" id="1_mo23g"]
+[ext_resource type="Material" uid="uid://bfvtnrc3wsfkd" path="res://materials/snowman-skin.tres" id="1_mv6wc"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_kpmuw"]
+material = ExtResource("1_mv6wc")
+
+[sub_resource type="BoxMesh" id="BoxMesh_bygy3"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mo23g"]
+
+[sub_resource type="Skin" id="Skin_qytkl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lcvit"]
+albedo_color = Color(0.258824, 1, 1, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_mo23g"]
+
+[sub_resource type="Skin" id="Skin_lcvit"]
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_pq4h4"]
+albedo_color = Color(0.719207, 0.475093, 0.180092, 1)
+
+[node name="main" type="Node3D"]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(0.899622, 0.416057, -0.132578, -0.284948, 0.789397, 0.543744, 0.330885, -0.451386, 0.828713, 2.53384, 2.47158, 1.77829)
+
+[node name="Snowman" type="Node3D" parent="."]
+transform = Transform3D(0.17045, 0, -0.0854687, 0, 0.128521, 0, 0.093973, 0, 0.155024, 0.00543517, 0.0878193, -0.00090469)
+script = ExtResource("1_mo23g")
+
+[node name="Legs" type="MeshInstance3D" parent="Snowman"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.64532, 0)
+mesh = SubResource("SphereMesh_kpmuw")
+skeleton = NodePath("../..")
+
+[node name="Middle" type="MeshInstance3D" parent="Snowman"]
+transform = Transform3D(1.51577, 0, 0, 0, 1.51577, 0, 0, 0, 1.51577, 0.00608003, 1.42597, 0.0051925)
+mesh = SubResource("SphereMesh_kpmuw")
+skeleton = NodePath("../..")
+
+[node name="Head" type="MeshInstance3D" parent="Snowman"]
+transform = Transform3D(0.994117, 0, 0, 0, 0.994117, 0, 0, 0, 0.994117, 0.0139093, 2.33777, -0.0089642)
+mesh = SubResource("SphereMesh_kpmuw")
+skeleton = NodePath("../..")
+
+[node name="Arms" type="MeshInstance3D" parent="Snowman"]
+transform = Transform3D(-3.08481, 0.0473148, 0.0501413, -0.0431205, -0.169916, 0.212695, 0.82016, 0.169029, 0.199776, 0, 1.66592, 0)
+material_override = ExtResource("1_mv6wc")
+material_overlay = ExtResource("1_mv6wc")
+mesh = SubResource("BoxMesh_bygy3")
+skeleton = NodePath("../..")
+
+[node name="Camera3D" type="Camera3D" parent="Snowman"]
+transform = Transform3D(4.88117, 0.720156, -1.43242, 0.00266398, 6.94806, 3.50225, 1.7628, -2.41624, 4.79219, -3.90797, 7.97822, 11.8265)
+fov = 61.4903
+
+[node name="Node3D" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 2.06097, 0, 0, 0, 2.57812, 2.09704, 0, -1.73531)
+mesh = SubResource("CylinderMesh_mo23g")
+skin = SubResource("Skin_qytkl")
+surface_material_override/0 = SubResource("StandardMaterial3D_lcvit")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 0.302075, 0, 0, 0, -4.9471, 2.97662, 0.149313, 0)
+mesh = SubResource("PrismMesh_mo23g")
+skin = SubResource("Skin_lcvit")
+surface_material_override/0 = SubResource("ORMMaterial3D_pq4h4")

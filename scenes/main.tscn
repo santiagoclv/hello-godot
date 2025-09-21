@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6txlvgeipufi"]
+
+[ext_resource type="PackedScene" uid="uid://c5phxy3agu803" path="res://scenes/player.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://dxruvc26r6p6w" path="res://scenes/coin.tscn" id="2_0xm2m"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Coin" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(334, 157)
+
+[node name="Coin2" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(411, 155)
+rotation = -0.00436724
+
+[node name="Coin3" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(499, 155)
+
+[node name="Player" parent="." instance=ExtResource("2_0wfyh")]
+position = Vector2(83, 156)
